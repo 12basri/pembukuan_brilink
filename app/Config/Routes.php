@@ -4,10 +4,11 @@ use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
 
-// Auth
+// Auth & PWA Manifest (Publik - Bisa diakses sebelum login)
 $routes->get('login', 'Home::login');
 $routes->post('login', 'AuthController::login');
 $routes->get('logout', 'AuthController::logout');
+$routes->get('manifest.json', 'PwaController::manifest');
 
 // Halaman Utama & Modul Terpisah (Wajib Login)
 $routes->group('', ['filter' => 'auth'], function ($routes) {
@@ -40,4 +41,10 @@ $routes->group('', ['filter' => 'auth'], function ($routes) {
     $routes->get('jenis-transaksi', 'PembukuanController::jenisTransaksi');
     $routes->post('jenis-transaksi/simpan', 'PembukuanController::simpanJenisTransaksi');
     $routes->get('jenis-transaksi/hapus/(:num)', 'PembukuanController::hapusJenisTransaksi/$1');
+
+    // 7. Halaman Catatan Piutang (Controller Terpisah)
+    $routes->get('piutang', 'PiutangController::index');
+    $routes->post('piutang/simpan', 'PiutangController::simpan');
+    $routes->post('piutang/lunasi/(:num)', 'PiutangController::lunasi/$1');
+    $routes->get('piutang/hapus/(:num)', 'PiutangController::hapus/$1');
 });

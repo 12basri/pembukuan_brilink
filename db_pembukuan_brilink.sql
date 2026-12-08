@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Waktu pembuatan: 07 Des 2026 pada 09.49
+-- Waktu pembuatan: 08 Des 2026 pada 07.34
 -- Versi server: 8.0.31
 -- Versi PHP: 8.2.0
 
@@ -98,6 +98,35 @@ INSERT INTO `master_jenis_transaksi` (`id_jenis`, `nama_transaksi`, `keterangan`
 (10, 'Setor Tunai', 'Setor uang tunai ke rekening bank'),
 (11, 'Top Up E-Wallet', 'Isi saldo DANA, OVO, GoPay, ShopeePay, LinkAja'),
 (12, 'Bayar Tagihan / PPOB', 'Token Listrik PLN, PDAM, BPJS, Pulsa, Paket Data');
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `piutang_brilink`
+--
+
+DROP TABLE IF EXISTS `piutang_brilink`;
+CREATE TABLE IF NOT EXISTS `piutang_brilink` (
+  `id_piutang` int NOT NULL AUTO_INCREMENT,
+  `tgl_piutang` datetime NOT NULL,
+  `nama_pelanggan` varchar(100) NOT NULL,
+  `no_hp` varchar(25) DEFAULT NULL,
+  `nominal_piutang` decimal(15,2) NOT NULL DEFAULT '0.00',
+  `biaya_admin` decimal(15,2) NOT NULL DEFAULT '0.00',
+  `total_tagihan` decimal(15,2) NOT NULL DEFAULT '0.00',
+  `keterangan` text,
+  `status` enum('belum_lunas','lunas') NOT NULL DEFAULT 'belum_lunas',
+  `tgl_lunas` datetime DEFAULT NULL,
+  `metode_bayar` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`id_piutang`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data untuk tabel `piutang_brilink`
+--
+
+INSERT INTO `piutang_brilink` (`id_piutang`, `tgl_piutang`, `nama_pelanggan`, `no_hp`, `nominal_piutang`, `biaya_admin`, `total_tagihan`, `keterangan`, `status`, `tgl_lunas`, `metode_bayar`) VALUES
+(1, '2026-12-08 06:55:45', 'Basri', '08537828095', '100000.00', '5000.00', '105000.00', 'Belum bayar', 'belum_lunas', NULL, NULL);
 
 -- --------------------------------------------------------
 

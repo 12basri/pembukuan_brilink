@@ -3,8 +3,17 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Login - Pembukuan BRILink</title>
+
+    <!-- PWA Meta & Manifest -->
+    <meta name="theme-color" content="#1e3a8a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="BRILink Kas">
+    <link rel="manifest" href="<?= base_url('manifest.json') ?>">
+    <link rel="apple-touch-icon" href="<?= base_url('icons/icon-192.png') ?>">
+
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
@@ -31,9 +40,17 @@
                 Masuk
             </button>
         </form>
+
+        <!-- Tombol Install PWA (Otomatis muncul jika browser mendukung instalasi) -->
+        <div id="pwaInstallBox" class="hidden mt-5 pt-4 border-t border-slate-200 text-center">
+            <button type="button" id="btnInstallPwa" class="w-full bg-amber-400 hover:bg-amber-500 text-blue-950 font-bold py-2 px-4 rounded-lg text-xs shadow-sm transition">
+                + Install Aplikasi BRILink
+            </button>
+        </div>
     </div>
 
     <script>
+        // Proses Login AJAX
         document.getElementById('formLogin').addEventListener('submit', async function(e) {
             e.preventDefault();
             const formData = new FormData(this);
@@ -51,6 +68,32 @@
                 alertBox.textContent = data.message || 'Login gagal';
                 alertBox.classList.remove('hidden');
             }
+        });
+
+        // Registrasi Service Worker PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('<?= base_url('sw.js') ?>');
+            });
+        }
+
+        // Handler Tombol Install PWA
+        let deferredPrompt;
+        const installBox = document.getElementById('pwaInstallBox');
+        const btnInstall = document.getElementById('btnInstallPwa');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installBox.classList.remove('hidden');
+        });
+
+        btnInstall.addEventListener('click', async () => {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
+            installBox.classList.add('hidden');
         });
     </script>
 </body>

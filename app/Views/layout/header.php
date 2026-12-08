@@ -3,8 +3,17 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title><?= esc($title ?? 'Dashboard Pembukuan BRILink') ?></title>
+
+    <!-- PWA Meta & Manifest -->
+    <meta name="theme-color" content="#1e3a8a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="BRILink Kas">
+    <link rel="manifest" href="<?= base_url('manifest.json') ?>">
+    <link rel="apple-touch-icon" href="<?= base_url('icons/icon-192.png') ?>">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -40,9 +49,17 @@
             </div>
             <span class="font-extrabold text-sm tracking-tight">AGEN BRILINK</span>
         </div>
-        <button onclick="document.getElementById('sidebarMenu').classList.toggle('hidden')" class="bg-white/15 hover:bg-white/25 p-2 rounded-lg text-white">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-        </button>
+
+        <div class="flex items-center space-x-2">
+            <!-- Tombol Install PWA Khusus Layar Mobile -->
+            <button type="button" id="btnInstallMobile" class="hidden bg-amber-400 hover:bg-amber-500 text-blue-950 px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold shadow-sm transition">
+                + Install App
+            </button>
+
+            <button onclick="document.getElementById('sidebarMenu').classList.toggle('hidden')" class="bg-white/15 hover:bg-white/25 p-2 rounded-lg text-white">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
     </div>
